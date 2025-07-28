@@ -1,0 +1,5 @@
+type Track {
+	id: ID!
+	title: String!
+	duration: Int
+}

@@ -1,0 +1,4 @@
+type Query {
+	genres: [Genre!]!
+	genre(id: ID!): Genre
+}
