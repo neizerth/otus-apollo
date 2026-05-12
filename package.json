@@ -6,6 +6,8 @@
 	"scripts": {
 		"compile": "tsc",
 		"start": "npm run compile && node ./dist/index.js",
+		"seed": "npm run compile && node ./dist/db/seed.js",
+		"codegen": "graphql-codegen --config cache/codegen.ts",
 		"format": "biome format --write ."
 	},
 	"repository": {
@@ -24,10 +26,19 @@
 		"@apollo/server": "^5.0.0",
 		"@graphql-tools/load-files": "^7.0.1",
 		"@graphql-tools/schema": "^10.0.25",
-		"graphql": "^16.11.0"
+		"@koa/bodyparser": "^6.1.0",
+		"@thedadi/as-integration-koa": "^1.0.1",
+		"dotenv": "^17.4.2",
+		"graphql": "^16.11.0",
+		"koa": "^3.2.0",
+		"mongoose": "^9.6.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.1.2",
+		"@graphql-codegen/cli": "^7.0.0",
+		"@graphql-codegen/typescript": "^6.0.1",
+		"@graphql-codegen/typescript-operations": "^6.0.2",
+		"@types/koa": "^3.0.2",
 		"@types/node": "^24.1.0",
 		"typescript": "^5.8.3"
 	}

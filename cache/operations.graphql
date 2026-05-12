@@ -1,0 +1,29 @@
+# Пример операций для npm run codegen (сервер: npm start).
+
+query DemoGenresTree {
+	genres {
+		id
+		name
+		artists {
+			id
+			name
+			albums {
+				id
+				title
+				year
+				tracks {
+					id
+					title
+					duration
+				}
+			}
+		}
+	}
+}
+
+query DemoGenre($id: ID!) {
+	genre(id: $id) {
+		id
+		name
+	}
+}

@@ -1,8 +1,9 @@
 // Загружаем резолверы вручную
-import queryResolvers from "./query/query.resolvers";
-import genreResolvers from "./genre/genre.resolvers";
-import artistResolvers from "./artist/artist.resolvers";
-import albumResolvers from "./album/album.resolvers";
+
+import albumResolvers from "./album/album.resolvers.js";
+import artistResolvers from "./artist/artist.resolvers.js";
+import genreResolvers from "./genre/genre.resolvers.js";
+import queryResolvers from "./query/query.resolvers.js";
 
 export default [
 	queryResolvers,

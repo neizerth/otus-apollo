@@ -1,10 +1,14 @@
-import artists from "../../data/artists.js";
-import { Genre } from "./genre.type.js";
+import { Artist } from "../../db/models.js";
+import type { Genre } from "./genre.type.js";
 
 export default {
 	Genre: {
-		// parent: genre
-		artists: (genre: Genre) =>
-			artists.filter((artist) => artist.genreId === genre.id),
+		artists: async (genre: Genre) => {
+			const rows = await Artist.find({ genre: genre.id }).lean();
+			return rows.map((a) => ({
+				id: a._id.toString(),
+				name: a.name,
+			}));
+		},
 	},
 };

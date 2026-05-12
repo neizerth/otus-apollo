@@ -1,10 +1,15 @@
-import albums from "../../data/albums.js";
-import { Artist } from "./artist.type.js";
+import { Album } from "../../db/models.js";
+import type { Artist } from "./artist.type.js";
 
 export default {
 	Artist: {
-		// parent: artist
-		albums: (artist: Artist) =>
-			albums.filter((album) => album.artistId === artist.id),
+		albums: async (artist: Artist) => {
+			const rows = await Album.find({ artist: artist.id }).lean();
+			return rows.map((a) => ({
+				id: a._id.toString(),
+				title: a.title,
+				year: a.year,
+			}));
+		},
 	},
 };
